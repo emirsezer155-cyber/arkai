@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="arkAI - Kod yazabilen, görsel oluşturabilen, webde arama yapabilen kişisel yapay zeka asistanınız.">
+    
+    <!-- Sosyal Medya Paylaşım (Kapak) Ayarları -->
+    <meta property="og:title" content="arkAI - Kişisel Yapay Zeka Asistanın">
+    <meta property="og:description" content="Kod yazan, görsel oluşturan ve webde arama yapabilen gelişmiş yapay zeka asistanı.">
+    <meta property="og:image" content="https://arkaiyapayzeka.netlify.app/kapak.png">
+    <meta property="og:url" content="https://arkaiyapayzeka.netlify.app/">
+    <meta property="og:type" content="website">
+
+    <title>arkAI - Kişisel Yapay Zeka Asistanın</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai-sublime.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="background-animation"></div>
+
+    <!-- ========== AUTH SCREEN ========== -->
+    <main id="auth-screen" class="screen active">
+        <div class="auth-card glass-panel">
+            <div class="auth-header">
+                <div class="logo-container pulse-anim">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6c5ce7"/>
+                                <stop offset="1" stop-color="#a29bfe"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="app-title">arkAI</h1>
+                <p class="tagline">Kişisel Yapay Zeka Asistanın</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Giriş Yap</button>
+                <button class="tab-btn" data-tab="register">Kayıt Ol</button>
+            </div>
+
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" placeholder="ornek@mail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" id="forgot-pw-link">Şifremi Unuttum</a>
+                </div>
+                <button type="submit" class="btn primary-btn btn-block" id="auth-submit-btn">Giriş Yap</button>
+                <div id="auth-message" class="message-area"></div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ========== MAIN APP SCREEN ========== -->
+    <main id="app-screen" class="screen">
+        <aside id="sidebar" class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">ZA</div>
+                    <span class="user-email" id="user-email-display">kullanici@mail.com</span>
+                </div>
+            </div>
+            <div class="sidebar-actions">
+                <button id="new-chat-btn" class="btn ghost-btn btn-block">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Yeni Sohbet
+                </button>
+            </div>
+            <div class="chat-list-container">
+                <h3 class="list-title">Geçmiş Sohbetler</h3>
+                <ul id="chat-list"></ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="/arkAI-Setup.exe" download class="btn icon-text-btn ghost-btn" style="color: #a29bfe; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    PC İçin İndir
+                </a>
+                <button id="settings-btn" class="btn icon-text-btn ghost-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Ayarlar
+                </button>
+                <button id="logout-btn" class="btn icon-text-btn ghost-btn danger">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Çıkış Yap
+                </button>
+            </div>
+        </aside>
+        <section id="chat-area" class="chat-area">
+            <header class="chat-header glass-panel">
+                <button id="mobile-menu-btn" class="mobile-only icon-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <h2 id="current-chat-title">Yeni Sohbet</h2>
+            </header>
+            <div id="messages" class="messages-container">
+                <div class="message assistant-message">
+                    <div class="message-avatar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z"/><path d="M2 17L12 22L22 17"/><path d="M2 12L12 17L22 12"/></svg>
+                    </div>
+                    <div class="message-content">
+                        <h3>Merhaba! Ben arkAI 👋</h3>
+                        <p>Size nasıl yardımcı olabilirim? İşte yapabileceklerim:</p>
+                        <ul>
+                            <li>💻 <strong>Kod yazma</strong> — Herhangi bir dilde kod yazabilirim</li>
+                            <li>🎨 <strong>Görsel oluşturma</strong> — "Bana bir kedi çiz" deyin yeter</li>
+                            <li>🔍 <strong>Web araması</strong> — Güncel bilgileri bulabilirim</li>
+                            <li>💬 <strong>Sohbet</strong> — Her konuda konuşabiliriz</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <span>arkAI yazıyor</span>
+                <div class="dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+            <div class="input-container glass-panel">
+                <form id="chat-form">
+                    <textarea id="chat-input" placeholder="arkAI'ye mesaj gönder..." rows="1"></textarea>
+                    <button type="submit" id="send-btn" class="btn icon-btn primary-btn" disabled>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </form>
+                <div class="input-footer">ArkAI'de hata yapabilir. Lütfen önemli bilgileri doğrulayın.</div>
+            </div>
+        </section>
+        <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+    </main>
+
+    <!-- MODAL - API ANAHTARI KURULUMU -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="max-width: 500px; padding: 25px; border-radius: 15px; position: relative; z-index: 10001; background: #0a0a1a; border: 1px solid #333; color: white;">
+            <h3 style="margin-top: 0;">🔑 ArkAI Kurulumu</h3>
+            <p>Merhaba! Uygulamayı kullanabilmek için bir Groq API anahtarına ihtiyacın var.</p>
+            
+            <div class="setup-guide" style="text-align: left; background: #0f0f1a; padding: 15px; border-radius: 8px; margin: 15px 0; border: 1px solid #333;">
+                <strong style="color: #a29bfe;">Nasıl alınır?</strong>
+                <ol style="margin: 10px 0; padding-left: 20px; font-size: 0.9em;">
+                    <li><a href="https://console.groq.com/keys" target="_blank" style="color: #4facfe;">Groq Console</a> sayfasına git.</li>
+                    <li>Giriş yap ve "Create API Key" butonuna tıkla.</li>
+                    <li>Oluşan kodu kopyala ve aşağıya yapıştır.</li>
+                </ol>
+            </div>
+
+            <input type="password" id="settings-api-key" placeholder="gsk_ ile başlayan anahtarını gir" style="width: 100%; padding: 12px; margin: 10px 0; background: #0f0f1a; border: 1px solid #444; border-radius: 6px; color: white; box-sizing: border-box;">
+            
+            <div class="modal-actions" style="display: flex; gap: 10px; margin-top: 15px;">
+                <button id="close-settings-btn" class="btn ghost-btn" style="flex: 1;">İptal</button>
+                <button id="save-settings-btn" class="btn primary-btn" style="flex: 1;">Kaydet ve Başla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="image-modal" class="modal hidden image-modal"></div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/image.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
